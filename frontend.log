@@ -1,0 +1,10 @@
+
+> inventory-frontend@0.1.0 dev
+> vite --port 1111 --host
+
+
+  VITE v5.4.21  ready in 1556 ms
+
+  ➜  Local:   http://localhost:1111/
+  ➜  Network: http://10.123.25.128:1111/
+  ➜  Network: http://172.17.0.1:1111/

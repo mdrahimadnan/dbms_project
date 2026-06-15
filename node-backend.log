@@ -1,0 +1,3 @@
+Node.js backend listening on port 8006
+Connected to MongoDB Atlas for Node.js backend
+Processing semantic vector search query: "low stock electronic"

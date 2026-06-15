@@ -1,0 +1,100 @@
+PROJECT DOCUMENTATION
+
+Project Name: DBMS Project / Inventory System
+
+Overview:
+This repository implements an inventory management system with a Java (Spring) backend, a Node backend gateway, and a React frontend. It includes database schema, configuration, and example run scripts to start the full stack locally.
+
+Repository Structure (top-level):
+- db_schema.sql                -- SQL schema for the application's database
+- run_app.sh                   -- Helper script to run components (if provided)
+- setup.sh                     -- Setup helper (dependencies, DB init)
+- gateway/                     -- Python gateway (main.py)
+- inventorybackend/            -- Java Spring Boot backend project (Maven)
+- node-backend/                -- Node.js backend (server.js)
+- frontend/                    -- React frontend (Vite + Tailwind)
+
+Key Components:
+- Database: SQL schema in `db_schema.sql`. Use PostgreSQL (default) unless configured otherwise.
+- Inventory Backend: Java Spring Boot app in `inventorybackend/`. Build with Maven (`./mvnw package`).
+- Node Backend: Lightweight Node server in `node-backend/` for API or proxy logic.
+- Gateway: `gateway/main.py` may provide an orchestration layer for microservices.
+- Frontend: React app in `frontend/` (Vite). Implemented with components under `src/`.
+
+Technologies:
+- Java 17+ (Spring Boot)
+- Maven
+- Node.js (14+/16+ recommended)
+- React, Vite, Tailwind CSS
+- PostgreSQL
+- Python (for gateway scripts)
+
+Prerequisites:
+- Install Java (matching project target), Maven, Node.js, and PostgreSQL.
+- Ensure `psql` client available to apply `db_schema.sql`.
+
+Setup & Installation (local):
+1. Database
+   - Create a PostgreSQL database and user. Example:
+     sudo -u postgres psql -c "CREATE DATABASE inventory;"
+     sudo -u postgres psql -c "CREATE USER inventory_user WITH PASSWORD 'changeme';"
+     Grant privileges as needed and run `db_schema.sql`:
+     psql -U inventory_user -d inventory -f db_schema.sql
+
+2. Inventory Backend (Java)
+   - Change to `inventorybackend/` and build:
+     ./mvnw clean package
+   - Configure `src/main/resources/application.properties` or environment variables for DB connection (spring.datasource.url, username, password).
+   - Run:
+     ./mvnw spring-boot:run
+
+3. Node Backend
+   - In `node-backend/` install dependencies:
+     npm install
+   - Start server:
+     node server.js
+
+4. Frontend
+   - In `frontend/` install dependencies and run dev server:
+     npm install
+     npm run dev
+   - The UI expects backend APIs; ensure backend servers are running and API base URLs in `src/services/api.js` are correct.
+
+Common Environment Variables (examples):
+- DATABASE_URL or spring.datasource.url
+- DB_USERNAME / DB_PASSWORD
+- FRONTEND_API_BASE (if frontend uses env to point to backend)
+
+Running the Full Stack (suggested order):
+1. Start PostgreSQL and import `db_schema.sql`.
+2. Start Java backend (`inventorybackend`).
+3. Start Node backend (`node-backend`) and/or Python gateway (`gateway/main.py`).
+4. Start frontend (`frontend`) and open the app in the browser.
+
+Build & Deployment Notes:
+- Java: produce a jar with `./mvnw package` and deploy to your JVM host.
+- Frontend: build production assets with `npm run build` inside `frontend/`.
+- Adjust configuration files for production (DB, secrets) and use environment variables or a secrets store.
+
+Testing:
+- Java tests live under `inventorybackend/src/test/` and can be run with `./mvnw test`.
+- Frontend unit/e2e tests depend on the project config; run `npm test` if available.
+
+Troubleshooting:
+- Database connection failures: verify connection string and user privileges.
+- Port conflicts: check that ports used by Java (default 8080), Node, and frontend dev server are free.
+- Missing env vars: inspect `application.properties` and `src/services/api.js` for required values.
+
+Next Steps / Improvements:
+- Add Docker Compose to run DB + services together for easy local dev.
+- Add CI pipeline with build and test stages for Java and frontend.
+- Document API endpoints and authentication flow (OpenAPI / Swagger for backend).
+
+Contacts & Maintainers:
+- Check repository `README.md` or project maintainers in project metadata for owners.
+
+Notes:
+- Paths and exact commands assume POSIX environment (Linux). Adjust for other OSes.
+- Review `inventorybackend/src/main/resources/application.properties` and `frontend/src/services/api.js` to align hostnames/ports.
+
+--- End of document ---
