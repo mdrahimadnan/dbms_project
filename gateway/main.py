@@ -64,6 +64,11 @@ async def route_auth_root(request: Request):
 async def route_users(path: str, request: Request):
     return await proxy_request(f"{SPRING_BOOT_URL}/api/users/{path}", request)
 
+# root path for users (no trailing segment)
+@app.api_route("/api/users", methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"])
+async def route_users_root(request: Request):
+    return await proxy_request(f"{SPRING_BOOT_URL}/api/users", request)
+
 @app.api_route("/api/products/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"])
 async def route_products(path: str, request: Request):
     return await proxy_request(f"{SPRING_BOOT_URL}/api/products/{path}", request)
@@ -77,14 +82,47 @@ async def route_products_root(request: Request):
 async def route_locations(path: str, request: Request):
     return await proxy_request(f"{SPRING_BOOT_URL}/api/locations/{path}", request)
 
+# root path for locations (no trailing segment)
+@app.api_route("/api/locations", methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"])
+async def route_locations_root(request: Request):
+    return await proxy_request(f"{SPRING_BOOT_URL}/api/locations", request)
+
 @app.api_route("/api/inventory/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"])
 async def route_inventory(path: str, request: Request):
     return await proxy_request(f"{SPRING_BOOT_URL}/api/inventory/{path}", request)
+
+# root path for inventory (no trailing segment)
+@app.api_route("/api/inventory", methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"])
+async def route_inventory_root(request: Request):
+    return await proxy_request(f"{SPRING_BOOT_URL}/api/inventory", request)
+
+@app.api_route("/api/orders/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"])
+async def route_orders(path: str, request: Request):
+    return await proxy_request(f"{SPRING_BOOT_URL}/api/orders/{path}", request)
+
+# root path for orders (no trailing segment)
+@app.api_route("/api/orders", methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"])
+async def route_orders_root(request: Request):
+    return await proxy_request(f"{SPRING_BOOT_URL}/api/orders", request)
+
+@app.api_route("/api/analytics/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"])
+async def route_analytics(path: str, request: Request):
+    return await proxy_request(f"{SPRING_BOOT_URL}/api/analytics/{path}", request)
+
+# root path for analytics (no trailing segment)
+@app.api_route("/api/analytics", methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"])
+async def route_analytics_root(request: Request):
+    return await proxy_request(f"{SPRING_BOOT_URL}/api/analytics", request)
 
 # Node.js routes
 @app.api_route("/api/logs/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"])
 async def route_logs(path: str, request: Request):
     return await proxy_request(f"{NODE_BACKEND_URL}/api/logs/{path}", request)
+
+# root path for logs (no trailing segment)
+@app.api_route("/api/logs", methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"])
+async def route_logs_root(request: Request):
+    return await proxy_request(f"{NODE_BACKEND_URL}/api/logs", request)
 
 @app.api_route("/api/search/semantic", methods=["GET", "OPTIONS"])
 async def route_semantic_search(request: Request):

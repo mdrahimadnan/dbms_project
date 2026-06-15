@@ -11,7 +11,7 @@ const Users = () => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState(null);
-  
+
   // Search state
   const [search, setSearch] = useState("");
 
@@ -106,14 +106,13 @@ const Users = () => {
               headerActions={
                 <div className="flex items-center space-x-2">
                   <Badge type="role" value={u.role} />
-                  
+
                   {/* Connection Signal Dot */}
                   <span
-                    className={`w-2.5 h-2.5 rounded-full ${
-                      u.isOnline
-                        ? "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]"
-                        : "bg-gray-600"
-                    }`}
+                    className={`w-2.5 h-2.5 rounded-full ${u.isOnline
+                      ? "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]"
+                      : "bg-gray-600"
+                      }`}
                     title={u.isOnline ? "Online Node Signal" : "Offline / Sleeping"}
                   />
                 </div>
@@ -126,7 +125,7 @@ const Users = () => {
                     {u.name.substring(0, 2).toUpperCase()}
                   </div>
                 </div>
-                
+
                 <div className="flex-1 min-w-0">
                   <h4 className="text-sm font-semibold text-white truncate">{u.name}</h4>
                   <span className="text-[10px] text-gray-400 truncate block mt-0.5">{u.email}</span>
@@ -144,9 +143,9 @@ const Users = () => {
               {/* Status toggles at bottom */}
               <div className="flex items-center justify-between border-t border-white/5 pt-4 mt-auto">
                 <span className="text-[10px] text-gray-400 font-mono">
-                  ID Token: {u.id.substring(0, 10)}
+                  ID Token: {String(u.id).substring(0, 10)}
                 </span>
-                
+
                 {updatingId === u.id ? (
                   <div className="flex items-center space-x-1.5 text-xs text-purple-400 font-bold uppercase tracking-wider">
                     <svg className="animate-spin h-4 w-4 text-purple-500" fill="none" viewBox="0 0 24 24">

@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "items")
+@Table(name = "products")
 public class Product {
 
     @Id
@@ -16,7 +16,7 @@ public class Product {
 
     private String description;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = true, unique = true)
     private String sku;
 
     @Column(nullable = false)
@@ -25,9 +25,10 @@ public class Product {
     @Column(nullable = false)
     private Double price;
 
-    @Transient
-    private Integer stock = 0; // Aggregated from inventory table at runtime
+    @Column(name = "stock_quantity")
+    private Integer stock = 0; // Stored as stock_quantity in database, and updated/aggregated
 
+    @Column(name = "image_url")
     private String image;
 
     @Column(name = "created_at")
